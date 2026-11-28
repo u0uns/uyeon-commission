@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>관리자 | 이유연 COMMISSION</title><link rel="stylesheet" href="/styles.css"></head>
+<body class="admin-body"><main class="admin-wrap"><a class="back-link" href="/">← 홈페이지로</a>
+  <section id="loginPanel" class="admin-login"><span class="eyebrow">PRIVATE SPACE</span><h1>관리자 로그인</h1><p>이유연 COMMISSION 콘텐츠 관리</p><form id="loginForm"><label>관리자 비밀번호<input id="adminPassword" type="password" autocomplete="current-password" required></label><button class="btn primary full">로그인</button><p id="loginError" class="error"></p></form></section>
+  <section id="dashboard" hidden><div class="admin-heading"><div><span class="eyebrow">CONTROL ROOM</span><h1>홈페이지 관리</h1><p>변경 사항은 저장 후 방문자 화면에 반영됩니다.</p></div><button id="logout" class="btn ghost">로그아웃</button></div>
+    <div class="admin-tabs"><button class="active" data-tab="worksTab">작품 관리</button><button data-tab="servicesTab">가격 관리</button><button data-tab="siteTab">소개·혜택 관리</button></div>
+    <section id="worksTab" class="admin-panel"><h2>작품 추가 / 수정</h2><form id="workForm" class="admin-form">
+      <input type="hidden" id="workId"><label>작품 제목<input id="workTitle" required placeholder="예: Snowy day motion"></label>
+      <label>작품 설명<textarea id="workDescription" rows="3" placeholder="작품에 대한 설명"></textarea></label>
+      <label>영상 링크 (YouTube / Shorts / Vimeo)<input id="workUrl" type="url" placeholder="https://..."></label>
+      <label>또는 동영상 파일 업로드<input id="workVideoFile" type="file" accept="video/*"></label>
+      <label>썸네일 이미지 URL<input id="workThumbUrl" type="url" placeholder="https://..."></label>
+      <label>또는 썸네일 파일 선택<input id="workThumbFile" type="file" accept="image/*"></label>
+      <label>가격 (원, 선택)<input id="workPrice" type="number" min="0" placeholder="가격 미표시 가능"></label>
+      <div class="form-actions"><button class="btn primary">작품 저장</button><button type="button" id="resetWork" class="btn ghost">새 작품 작성</button></div>
+    </form><h3>등록된 작품</h3><div id="adminWorks" class="admin-list"></div></section>
+    <section id="servicesTab" class="admin-panel" hidden><h2>상품 및 옵션 가격</h2><div id="adminServices"></div><div class="form-actions"><button id="savePrices" class="btn primary">가격 변경 저장</button></div></section>
+    <section id="siteTab" class="admin-panel" hidden><h2>소개 및 혜택 수정</h2><form id="siteForm" class="admin-form">
+      <label>메인 타이틀<input id="editHeroTitle"></label><label>서브 타이틀<input id="editHeroSubtitle"></label><label>메인 소개 문구<input id="editIntro"></label><label>소개 영역 문구<textarea id="editAbout" rows="3"></textarea></label>
+      <label>할인 혜택 (한 줄에 하나씩)<textarea id="editDiscounts" rows="4"></textarea></label>
+      <label>메인 / 프로필 이미지 URL<input id="editProfileUrl" type="url" placeholder="기본 제공 이미지 사용 시 비워두기"></label>
+      <button class="btn primary">소개 저장</button></form></section>
+    <p id="saveMessage" class="save-message" aria-live="polite"></p>
+  </section>
+</main><script src="/admin.js"></script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="description" content="이유연 COMMISSION — 구름처럼 보송하고 포근한 유니티">
+  <title>이유연 COMMISSION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <header class="topbar"><a class="brand" href="#home">Y<span>·</span> COMMISSION</a>
+    <button class="menu-toggle" aria-label="메뉴 열기">☰</button>
+    <nav id="nav"><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#price">PRICE</a><a href="#order">ORDER</a></nav>
+  </header>
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal"><span class="eyebrow">SOFT UNITY COMMISSION</span><p class="hero-kicker">cloudy day, lovely motion</p>
+        <h1 id="heroTitle">이유연 유니티</h1><h2 id="heroSubtitle">유연 커미션</h2>
+        <p class="hero-desc" id="introText">유연이의 보송 발랄한 유니티를 구매하세요!</p>
+        <div class="hero-actions"><a class="btn primary" href="#works">작품 보러가기 <span>↗</span></a><a class="btn ghost" href="#order">신청하러 가기</a></div>
+        <div class="hero-note">WHITE · SILVER · FLUFFY</div>
+      </div>
+      <div class="hero-visual reveal"><div class="image-halo"></div><img id="heroImage" src="/assets/uyeon-profile.jpeg" alt="이유연 제페토 캐릭터 프로필"><span class="image-caption">soft moments, made with care</span></div>
+      <div class="scroll-cue">SCROLL TO EXPLORE ↓</div>
+    </section>
+    <section class="about section" id="about"><div class="section-head reveal"><span class="eyebrow">01 / ABOUT</span><h2>안녕하세요, 유연입니다<span>.</span></h2><p>작은 움직임에도 정성을 담아, 오래 보고 싶은 장면을 만들어요.</p></div>
+      <div class="about-card reveal"><img id="profileImage" src="/assets/uyeon-profile.jpeg" alt="유연 프로필"><div><span class="mini-label">CREATOR PROFILE</span><h3>이유연 COMMISSION</h3><p id="aboutText">유연이의 보송 발랄한 유니티를 만나보세요.</p><div class="socials"><a href="https://web.zepeto.me/share/user/profile/u_y0un?referrer=u_y0un" target="_blank" rel="noreferrer">ZEPETO ↗</a><span>DISCORD · u_y0un</span></div></div></div>
+    </section>
+    <section class="works section" id="works"><div class="section-head reveal"><span class="eyebrow">02 / PORTFOLIO</span><h2>작품 구경하기<span>.</span></h2><p>마음에 드는 작업을 눌러 자세히 확인해 주세요.</p></div><div id="worksGrid" class="works-grid"></div><p id="emptyWorks" class="empty-state">새로운 작품을 준비하고 있어요. 조금만 기다려 주세요 ☁</p></section>
+    <section class="price section" id="price"><div class="section-head reveal"><span class="eyebrow">03 / COMMISSION MENU</span><h2>커미션 가격 안내<span>.</span></h2><p>원하는 작업과 옵션을 확인해 주세요.</p></div><div id="servicesGrid" class="services-grid"></div>
+      <div class="option-panel reveal"><div><span class="mini-label">ADD-ON OPTIONS</span><h3>추가 옵션</h3></div><div id="optionsList" class="options-list"></div></div>
+      <div class="discount-panel reveal"><span class="mini-label">SPECIAL BENEFIT</span><h3>할인 및 혜택</h3><ul id="discountList"></ul></div>
+      <div class="notice reveal"><b>부가 서비스 안내</b><p>포토유니티는 원하는 포즈와 오마카세 모두 가능합니다.</p><p>빠른마감은 최대 2일 내 진행되며, 퀄리티업은 추가 보정 및 에셋이 포함됩니다.</p><p>섬네일은 모션 도중 한 장면을 포착해 제작합니다.</p></div>
+    </section>
+    <section class="order section" id="order"><div class="section-head reveal"><span class="eyebrow">04 / ORDER</span><h2>함께 만들어 볼까요?<span>.</span></h2><p>아래 양식을 복사해 작성한 뒤 카카오톡으로 보내주세요.</p></div>
+      <div class="order-layout"><div class="order-card reveal"><span class="mini-label">COMMISSION FORM</span><h3>신청 양식</h3><div class="form-preview"><p>제페토 아이디 :</p><p>구매할 상품 :</p><p>추가 구매할 옵션 :</p><p>결제방법 :</p><p>추가 원하는 항목 :</p></div><button class="btn primary full" id="copyForm">신청 양식 복사하기 <span>↗</span></button><p id="copyStatus" class="copy-status" aria-live="polite"></p></div>
+        <div class="contact-card reveal"><span class="mini-label">LET'S TALK</span><h3>문의 및 신청</h3><p>궁금한 점은 오픈채팅으로 편하게 문의해 주세요.</p><a class="btn dark full" href="https://open.kakao.com/o/silfQnZh" target="_blank" rel="noreferrer">카카오톡 오픈채팅 <span>↗</span></a><a class="text-link" href="https://web.zepeto.me/share/user/profile/u_y0un?referrer=u_y0un" target="_blank" rel="noreferrer">제페토 프로필 보러가기 ↗</a><p class="discord">DISCORD ID <b>u_y0un</b></p></div></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home">Y<span>·</span> COMMISSION</a><p>© <span id="year"></span> 이유연 COMMISSION. All rights reserved.</p><a href="/admin.html" class="admin-link">ADMIN</a></footer>
+  <dialog id="workModal"><button class="modal-close" aria-label="닫기">×</button><div id="modalContent"></div></dialog>
+  <script src="/app.js"></script>
+</body></html>
