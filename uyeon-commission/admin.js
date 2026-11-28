@@ -2,7 +2,19 @@ let content=null,password=sessionStorage.getItem("uyeonAdminPass")||"";
 const $=id=>document.getElementById(id);
 const fallback={heroTitle:"이유연 유니티",heroSubtitle:"유연 커미션",intro:"유연이의 보송 발랄한 유니티를 구매하세요!",about:"유연이의 보송 발랄한 유니티를 만나보세요.",profileUrl:"/assets/uyeon-profile.jpeg",services:[{name:"1인 모션",description:"한 명의 캐릭터를 위한 유니티 모션",price:7000},{name:"2인 모션",description:"두 명이 함께하는 유니티 모션",price:13000},{name:"포토 유니티",description:"원하는 포즈 또는 오마카세",price:3000}],options:[{name:"포토 인원 추가",price:2500},{name:"섬네일 추가",price:2000},{name:"빠른 마감",price:4000},{name:"퀄리티업 (모션)",price:4000},{name:"퀄리티업 (포토)",price:3000}],discounts:["3만 원 이상 구매 시 3,000원 할인","모션 3개 이상 구매 시 섬네일 모두 무료 추가","포토 5인 이상 단체 주문 시 1명 무료"],works:[]};
 async function api(method,body){const r=await fetch("/.netlify/functions/site-data",{method,headers:{"Content-Type":"application/json","x-admin-password":password},body:body?JSON.stringify(body):undefined});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.error||"요청을 처리하지 못했어요.");return d;}
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();password=$("adminPassword").value;try{const d=await api("POST",{action:"login"});sessionStorage.setItem("uyeonAdminPass",password);content=d.content||fallback;showDashboard();}catch(err){$("loginError").textContent=err.message || "로그인 실패";});
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  password = $("adminPassword").value;
+
+  try {
+    const d = await api("POST", { action: "login" });
+    sessionStorage.setItem("uyeonAdminPass", password);
+    content = d.content || fallback;
+    showDashboard();
+  } catch (err) {
+    $("loginError").textContent = err.message || "로그인 실패";
+  }
+});
 async function load(){if(!password)return;try{const d=await api("POST",{action:"login"});content=d.content||fallback;showDashboard();}catch(e){sessionStorage.removeItem("uyeonAdminPass");password="";}}
 function showDashboard(){$("loginPanel").hidden=true;$("dashboard").hidden=false;fillForms();renderWorks();renderPrices();}
 $("logout").addEventListener("click",()=>{sessionStorage.removeItem("uyeonAdminPass");password="";$("dashboard").hidden=true;$("loginPanel").hidden=false;});
